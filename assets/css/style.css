@@ -291,7 +291,7 @@ label.field > span { display: block; margin-bottom: 7px; font-size: 11px; font-w
 .qty-control { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
 .qty-control button { width: 38px; height: 42px; border: 0; background: var(--surface-2); color: var(--text); font-size: 18px; }
 .qty-control input { width: 52px; height: 42px; border: 0; background: var(--bg-soft); color: var(--text); text-align: center; outline: none; }
-.detail-actions { display: flex; gap: 10px; margin-top: 20px; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .detail-assurance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
 .detail-assurance div { font-size: 11px; color: var(--muted); }
 .detail-assurance strong { display: block; color: var(--text); font-size: 12px; }
@@ -511,3 +511,11 @@ label.field > span { display: block; margin-bottom: 7px; font-size: 11px; font-w
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 @media (max-width: 900px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .partner-grid { grid-template-columns: 1fr; } }
+
+/* WhatsApp Business channel */
+.wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 70; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #25D366; color: #04140a; box-shadow: 0 12px 32px rgba(0,0,0,.45); transition: transform .2s ease, box-shadow .2s ease; }
+.wa-float:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 38px rgba(37,211,102,.34); }
+.wa-float svg { width: 28px; height: 28px; fill: currentColor; }
+.wa-float::before { content: attr(data-label); position: absolute; right: 68px; white-space: nowrap; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #0b0f10; color: var(--text); font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transform: translateX(6px); transition: opacity .2s ease, transform .2s ease; }
+.wa-float:hover::before { opacity: 1; transform: none; }
+@media (max-width: 640px) { .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; } .wa-float svg { width: 26px; height: 26px; } .wa-float::before { display: none; } }

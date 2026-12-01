@@ -15,6 +15,25 @@
   let currency = localStorage.getItem(CURRENCY_KEY) || 'USD';
   if (!CURRENCIES[currency]) currency = 'USD';
 
+  const WHATSAPP_NUMBER = '85292202472';
+  const WHATSAPP_DISPLAY = '+852 9220 2472';
+
+  function whatsappUrl(message) {
+    const text = message || ('Hi ZEBIKE, I am enquiring via ' + location.hostname + '.');
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  }
+
+  function whatsappMessage() {
+    const h1 = document.querySelector('h1');
+    const topic = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title.split('|')[0].trim();
+    return 'Hi ZEBIKE, I am visiting ' + location.hostname + ' and would like to know more about: ' + topic + '.';
+  }
+
+  const RIDERBANK_APPLY = 'https://www.riderbank.space/apply.html';
+  function riderbankUrl(model) {
+    return RIDERBANK_APPLY + '?ref=zebike' + (model ? '&model=' + encodeURIComponent(model) : '');
+  }
+
   const getBase = () => (window.location.pathname.indexOf('/products/') > -1 ? '../' : '');
 
   function convert(usd) {
@@ -161,8 +180,8 @@
         '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
         '<div class="footer-brand"><a class="brand" href="' + base + 'index.html"><span class="brand-mark">z</span><span class="brand-name">ZEBIKE</span></a><p>Manufactured in China. Engineered for global roads. Built for the next chapter of clean mobility worldwide.</p><span class="badge badge-neutral">Compliance-ready · UK · EU · US · GCC · ANZ</span></div>' +
         '<div class="footer-col"><h4>Shop</h4><a href="' + base + 'bikes.html">All e-bikes</a><a href="' + base + 'catalog.html">Catalogue</a><a href="' + base + 'catalog.html?category=motorcycle">Motorcycles</a><a href="' + base + 'catalog.html?category=scooter">Scooters</a><a href="' + base + 'catalog.html?category=tricycle">Tricycles</a><a href="' + base + 'catalog.html?category=bicycle">Bicycles</a><a href="' + base + 'cart.html">Your basket</a></div>' +
-        '<div class="footer-col"><h4>Company</h4><a href="' + base + 'trade.html">Trade & distribution</a><a href="' + base + 'network.html">Global network</a><a href="' + base + 'support.html#technology">Technology</a><a href="' + base + 'support.html#service">Warranty & service</a></div>' +
-        '<div class="footer-col"><h4>Support</h4><a href="' + base + 'support.html#delivery">Delivery & assembly</a><a href="' + base + 'support.html#eapc">Legal requirements</a><a href="' + base + 'support.html#faq">FAQ</a><a href="' + base + 'checkout.html">Checkout demo</a></div>' +
+        '<div class="footer-col"><h4>Company</h4><a href="' + base + 'trade.html">Trade & distribution</a><a href="' + base + 'network.html">Global network</a><a href="' + riderbankUrl() + '" target="_blank" rel="noopener">Rider finance · RiderBank</a><a href="' + base + 'support.html#technology">Technology</a><a href="' + base + 'support.html#service">Warranty & service</a></div>' +
+        '<div class="footer-col"><h4>Support</h4><a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(whatsappMessage()) + '" target="_blank" rel="noopener">WhatsApp · ' + WHATSAPP_DISPLAY + '</a><a href="' + base + 'support.html#delivery">Delivery & assembly</a><a href="' + base + 'support.html#eapc">Legal requirements</a><a href="' + base + 'support.html#faq">FAQ</a><a href="' + base + 'checkout.html">Checkout demo</a></div>' +
         '</div><div class="footer-bottom"><span>© <span id="footerYear"></span> ZEBIKE Mobility. All rights reserved.</span><span>Indicative storefront concept · no live payments are processed.</span></div></div></footer>';
       const year = document.getElementById('footerYear');
       if (year) year.textContent = new Date().getFullYear();
@@ -183,6 +202,19 @@
         '<a href="' + base + 'support.html">Support</a><a href="' + base + 'cart.html">Basket</a>' +
         '<a class="btn btn-primary btn-block" href="' + base + 'bikes.html">Shop bikes</a>';
       document.body.appendChild(panel);
+    }
+
+    if (!document.getElementById('waFloat')) {
+      const wa = document.createElement('a');
+      wa.id = 'waFloat';
+      wa.className = 'wa-float';
+      wa.href = whatsappUrl(whatsappMessage());
+      wa.target = '_blank';
+      wa.rel = 'noopener noreferrer';
+      wa.setAttribute('aria-label', 'Chat with ZEBIKE on WhatsApp · ' + WHATSAPP_DISPLAY);
+      wa.setAttribute('data-label', 'Chat · ' + WHATSAPP_DISPLAY);
+      wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.5 2 2.05 6.45 2.05 11.99c0 1.97.49 3.83 1.35 5.47L2 22l4.7-1.23a10.1 10.1 0 0 0 5.34 1.53h.01c5.54 0 10.05-4.5 10.05-10.04C22.1 6.45 17.59 2 12.04 2Zm0 18.36c-1.59 0-3.15-.43-4.51-1.24l-.32-.19-3.54.93.95-3.44-.21-.35a8.45 8.45 0 0 1-1.3-4.5c0-4.67 3.8-8.47 8.47-8.47 2.26 0 4.39.88 5.99 2.48a8.4 8.4 0 0 1 2.48 5.99c0 4.67-3.8 8.47-8.48 8.47Zm4.65-6.33c-.25-.13-1.5-.74-1.73-.82-.23-.09-.4-.13-.57.13-.17.25-.66.82-.8.99-.14.17-.29.19-.55.06-.25-.13-1.07-.39-2.04-1.26-.75-.67-1.26-1.49-1.41-1.74-.15-.25-.02-.39.11-.52.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.89.86-.89 2.1s.91 2.44 1.04 2.61c.13.17 1.78 2.71 4.31 3.8.6.26 1.07.41 1.44.53.6.19 1.16.16 1.59.1.49-.08 1.5-.61 1.71-1.2.21-.59.21-1.09.15-1.2-.06-.11-.23-.17-.49-.3Z"/></svg>';
+      document.body.appendChild(wa);
     }
 
     const toggle = document.getElementById('menuToggle');
@@ -281,7 +313,9 @@
       '<button type="button" data-qty-change="-1">−</button><input data-qty value="1" min="1" max="20"><button type="button" data-qty-change="1">+</button></div>' +
       '<span class="muted" style="font-size:12px">Global delivery via regional partners</span></div></div>' +
       '<div class="detail-actions"><button class="btn btn-primary btn-lg" data-add-to-cart data-product-id="' + product.id + '">Add to basket · ' + money(priceOf(product)) + '</button>' +
+      '<a class="btn btn-lg" href="' + riderbankUrl(product.id) + '" target="_blank" rel="noopener">Apply loan as a rider</a>' +
       '<a class="btn btn-lg" href="' + getBase() + 'trade.html">Fleet pricing</a></div>' +
+      '<div class="notice" style="margin-top:14px"><strong>Delivery rider?</strong> Finance this bike through RiderBank — rent-to-own for riders on local food-delivery platforms. Apply in 2 minutes; no UK credit history required.</div>' +
       '<div class="detail-assurance"><div><strong>2-year warranty</strong>Frame, motor, battery & controller</div><div><strong>30-day returns</strong>Unused, original packaging</div><div><strong>Compliance-ready</strong>Configured for your market</div><div><strong>Assembly guide</strong>85% assembled on arrival</div></div>' +
       '</div></div>' +
       '<div class="section" id="specSection"><div class="grid grid-2"><div><span class="eyebrow">Technical specification</span><h2 style="margin-top:14px">Built to the spec. No shortcuts.</h2><p style="margin-top:12px">Best for ' + product.bestFor.toLowerCase() + '. All figures taken from the ZEBIKE global specification sheet.</p></div>' +
