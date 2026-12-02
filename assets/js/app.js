@@ -35,6 +35,7 @@
   }
 
   const getBase = () => (window.location.pathname.indexOf('/products/') > -1 ? '../' : '');
+  const tr = (s) => (window.ZEBIKE_I18N ? window.ZEBIKE_I18N.t(s) : s);
 
   function convert(usd) {
     const c = CURRENCIES[currency] || CURRENCIES.USD;
@@ -113,6 +114,7 @@
     clearTimeout(el._timer);
     el._timer = setTimeout(function () { el.classList.remove('show'); }, 2800);
   }
+  if (window.ZEBIKE_I18N) window.ZEBIKE_I18N.toast = toast;
 
   /* ---------- shared chrome ---------- */
   function markActiveNav() {
@@ -166,6 +168,7 @@
         '<a class="nav-link" href="' + base + 'support.html">Support</a>' +
         '</nav>' +
         '<div class="header-actions">' +
+        '<div id="langSwitchMount"></div>' +
         '<div class="currency-switch" aria-label="Currency selector"><button class="currency-btn" data-currency="USD">$ USD</button><button class="currency-btn" data-currency="EUR">€ EUR</button><button class="currency-btn" data-currency="GBP">£ GBP</button><button class="currency-btn" data-currency="AUD">A$ AUD</button><button class="currency-btn" data-currency="AED">AED</button></div>' +
         '<a class="cart-btn" href="' + base + 'cart.html">Basket <span class="cart-count" data-cart-count>0</span></a>' +
         '<a class="btn btn-primary btn-sm" href="' + base + 'bikes.html">Shop bikes</a>' +
@@ -194,6 +197,11 @@
       panel.id = 'mobilePanel';
       panel.innerHTML =
         '<div class="mobile-panel-head"><span class="brand-name">ZEBIKE</span><button class="menu-toggle" id="menuClose" aria-label="Close menu">✕</button></div>' +
+        '<div class="mobile-lang-row" aria-label="Language selector">' +
+        (window.ZEBIKE_I18N ? window.ZEBIKE_I18N.languages.map(function (l) {
+          return '<button type="button" class="mobile-lang-btn" data-lang="' + l.code + '">' + l.native + '</button>';
+        }).join('') : '') +
+        '</div>' +
         '<a href="' + base + 'index.html">Home</a><a href="' + base + 'bikes.html">All e-bikes</a>' +
         '<a href="' + base + 'catalog.html">Catalogue</a><a href="' + base + 'catalog.html?category=motorcycle">Motorcycles</a><a href="' + base + 'catalog.html?category=scooter">Scooters</a><a href="' + base + 'catalog.html?category=tricycle">Tricycles</a><a href="' + base + 'catalog.html?category=bicycle">Bicycles</a>' +
         '<a href="' + base + 'bikes.html?category=urban">Urban</a><a href="' + base + 'bikes.html?category=trekking">Trekking</a>' +
@@ -312,7 +320,7 @@
       '<div class="option-group" data-product-id="' + product.id + '"><span>Quantity</span><div class="qty-row"><div class="qty-control">' +
       '<button type="button" data-qty-change="-1">−</button><input data-qty value="1" min="1" max="20"><button type="button" data-qty-change="1">+</button></div>' +
       '<span class="muted" style="font-size:12px">Global delivery via regional partners</span></div></div>' +
-      '<div class="detail-actions"><button class="btn btn-primary btn-lg" data-add-to-cart data-product-id="' + product.id + '">Add to basket · ' + money(priceOf(product)) + '</button>' +
+      '<div class="detail-actions"><button class="btn btn-primary btn-lg" data-add-to-cart data-product-id="' + product.id + '">' + tr('Add to basket · ') + money(priceOf(product)) + '</button>' +
       '<a class="btn btn-lg" href="' + riderbankUrl(product.id) + '" target="_blank" rel="noopener">Apply loan as a rider</a>' +
       '<a class="btn btn-lg" href="' + getBase() + 'trade.html">Fleet pricing</a></div>' +
       '<div class="notice" style="margin-top:14px"><strong>Delivery rider?</strong> Finance this bike through RiderBank — rent-to-own for riders on local food-delivery platforms. Apply in 2 minutes; no UK credit history required.</div>' +
@@ -507,7 +515,7 @@
     });
     document.querySelectorAll('[data-add-to-cart]').forEach(function (el) {
       const product = productById(el.getAttribute('data-product-id'));
-      if (product && el.classList.contains('btn-lg')) el.textContent = 'Add to basket · ' + money(priceOf(product));
+      if (product && el.classList.contains('btn-lg')) el.textContent = tr('Add to basket · ') + money(priceOf(product));
     });
   }
 
@@ -521,6 +529,10 @@
 
   function init() {
     renderChrome();
+    if (window.ZEBIKE_I18N) {
+      window.ZEBIKE_I18N.buildSwitcher();
+      window.ZEBIKE_I18N.syncUI();
+    }
     initInteractions();
     initFilters();
     initCheckout();
