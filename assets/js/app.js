@@ -283,6 +283,47 @@
   }
 
   /* ---------- cart, checkout ---------- */
+
+  /* Payment boundary. Swap this object for a real provider (e.g. Stripe
+     Checkout) at go-live: implement createOrder() to return a promise
+     resolving { reference, status }. The rest of checkout is provider-agnostic. */
+  const paymentProvider = {
+    mode: 'demo',
+    createOrder: function (payload) {
+      return Promise.resolve({
+        reference: 'ZEBIKE-ORD-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        status: 'demo',
+        payload: payload
+      });
+    }
+  };
+  window.ZEBIKE_PAYMENT = paymentProvider;
+
+  function validateForm(form) {
+    let ok = true;
+    const fields = form.querySelectorAll('[required]');
+    fields.forEach(function (field) {
+      let invalid = !field.value || !field.value.trim();
+      if (!invalid && field.type === 'email') {
+        invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
+      }
+      field.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      let err = field.parentElement.querySelector('.field-error');
+      if (invalid) {
+        ok = false;
+        if (!err) {
+          err = document.createElement('span');
+          err.className = 'field-error';
+          field.parentElement.appendChild(err);
+        }
+        err.textContent = field.type === 'email' && field.value.trim() ? 'Enter a valid email address' : 'This field is required';
+      } else if (err) {
+        err.remove();
+      }
+    });
+    return ok;
+  }
+
   function renderCartPage() {
     const root = document.getElementById('cartRoot');
     if (!root) return;
@@ -320,15 +361,30 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!cartCount()) { toast('Your basket is empty'); return; }
-      const ref = 'ZEBIKE-ORD-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-      const modal = document.getElementById('confirmModal');
-      const code = document.getElementById('confirmRef');
-      if (code) code.textContent = ref;
-      if (modal) modal.classList.remove('hidden');
-      saveCart({});
-      refresh();
-      const root = document.getElementById('checkoutSummary');
-      if (root) root.innerHTML = '<aside class="summary-card"><h3>Order summary</h3><p>Your basket is empty.</p></aside>';
+      if (!validateForm(form)) { toast('Please check the highlighted fields'); return; }
+      const payload = {
+        lines: cartLines().map(function (line) {
+          return { id: line.product.id, qty: line.qty, unit: priceOf(line.product) };
+        }),
+        total: cartSubtotal(),
+        currency: currency,
+        customer: {
+          firstName: form.elements.firstName && form.elements.firstName.value,
+          lastName: form.elements.lastName && form.elements.lastName.value,
+          email: form.elements.email && form.elements.email.value
+        },
+        payment: form.elements.payment && form.querySelector('[name="payment"]:checked') ? form.querySelector('[name="payment"]:checked').value : 'full'
+      };
+      paymentProvider.createOrder(payload).then(function (order) {
+        const modal = document.getElementById('confirmModal');
+        const code = document.getElementById('confirmRef');
+        if (code) code.textContent = order.reference;
+        if (modal) modal.classList.remove('hidden');
+        saveCart({});
+        refresh();
+        const root = document.getElementById('checkoutSummary');
+        if (root) root.innerHTML = '<aside class="summary-card"><h3>Order summary</h3><p>Your basket is empty.</p></aside>';
+      });
     });
     const close = document.getElementById('confirmClose');
     if (close) close.addEventListener('click', function () {
