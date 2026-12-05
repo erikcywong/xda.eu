@@ -114,6 +114,16 @@ p { margin: 0; color: var(--muted); }
 /* Floating hover navigation */
 .topbar { display: none; }
 
+/* Pre-injection skeleton: mirrors the fixed header footprint so the nav area
+   is never blank before chrome.js mounts the real header. */
+#siteHeaderMount:empty::before {
+  content: '';
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  z-index: 59; width: min(1260px, calc(100% - 36px)); height: 66px;
+  border: 1px solid rgba(255,255,255,.07); border-radius: 18px;
+  background: rgba(9, 15, 18, .6);
+}
+
 .site-header {
   position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 60;
   width: min(1260px, calc(100% - 36px));

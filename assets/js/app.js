@@ -135,80 +135,30 @@
 
   function renderChrome() {
     const base = getBase();
+    const chrome = window.ZEBIKE_CHROME;
+    const langs = window.ZEBIKE_I18N ? window.ZEBIKE_I18N.languages : [];
+    const waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(whatsappMessage());
+    const ctx = { riderbankUrl: riderbankUrl, whatsappHref: waHref, whatsappDisplay: 'WhatsApp · ' + WHATSAPP_DISPLAY };
+
     const mount = document.getElementById('siteHeaderMount');
-    if (mount) {
-      mount.innerHTML =
-        '<header class="site-header"><div class="nav-wrap">' +
-        '<a class="brand" href="' + base + 'index.html" aria-label="ZEBIKE home"><span class="brand-mark">z</span><span class="brand-name">ZEBIKE</span></a>' +
-        '<nav class="main-nav" aria-label="Main navigation">' +
-        '<div class="nav-item"><a class="nav-link" href="' + base + 'bikes.html">Bikes <span class="caret">▼</span></a><div class="dropdown">' +
-        '<a href="' + base + 'products/metro-one.html"><strong>Metro One</strong><span>Urban commuter · 504 Wh</span></a>' +
-        '<a href="' + base + 'products/strada-pro.html"><strong>Strada Pro</strong><span>City performance · torque sensing</span></a>' +
-        '<a href="' + base + 'products/horizon-x.html"><strong>Horizon X</strong><span>Trekking · all-road range</span></a>' +
-        '<a href="' + base + 'products/carrier-lt.html"><strong>Carrier LT</strong><span>Cargo longtail · 180 kg</span></a>' +
-        '<a href="' + base + 'bikes.html"><strong>View all models</strong><span>Compare the full global lineup</span></a></div></div>' +
-        '<div class="nav-item"><a class="nav-link" href="' + base + 'catalog.html">Catalogue <span class="caret">▼</span></a><div class="dropdown">' +
-        '<a href="' + base + 'catalog.html"><strong>All 48 models</strong><span>Complete 2026 factory catalogue</span></a>' +
-        '<a href="' + base + 'catalog.html?category=motorcycle"><strong>Motorcycles</strong><span>4 models</span></a>' +
-        '<a href="' + base + 'catalog.html?category=scooter"><strong>Scooters</strong><span>28 models</span></a>' +
-        '<a href="' + base + 'catalog.html?category=tricycle"><strong>Tricycles</strong><span>8 models</span></a>' +
-        '<a href="' + base + 'catalog.html?category=bicycle"><strong>Bicycles</strong><span>8 models</span></a></div></div>' +
-        '<div class="nav-item"><a class="nav-link" href="' + base + 'support.html#technology">Technology <span class="caret">▼</span></a><div class="dropdown">' +
-        '<a href="' + base + 'support.html#technology"><strong>Technology overview</strong><span>Engineering and platform</span></a>' +
-        '<a href="' + base + 'support.html#eapc"><strong>Regional compliance</strong><span>UK EAPC · EU EN15194 · US Class 1</span></a>' +
-        '<a href="' + base + 'support.html#battery"><strong>Battery & range</strong><span>Care and charging</span></a>' +
-        '<a href="' + base + 'support.html#service"><strong>Service & warranty</strong><span>Global partner network</span></a></div></div>' +
-        '<a class="nav-link" href="' + base + 'trade.html">Trade & fleet</a>' +
-        '<div class="nav-item"><a class="nav-link" href="' + base + 'network.html">Global network <span class="caret">▼</span></a><div class="dropdown">' +
-        '<a href="https://zebike-stock.app.workbuddy.host/stock/?sharecode=36ZKOIJW4J" target="_blank" rel="noopener"><strong>Stock console</strong><span>Live partner inventory</span></a>' +
-        '<a href="' + base + 'network.html#directory"><strong>Partner directory</strong><span>Find retailers and agents</span></a>' +
-        '<a href="' + base + 'network.html#service"><strong>Service desk</strong><span>Claims, parts and tickets</span></a>' +
-        '<a href="' + base + 'network.html#resources"><strong>Resource hub</strong><span>Catalogue and guides</span></a>' +
-        '<a href="' + base + 'network.html#apply"><strong>Become a partner</strong><span>Application and onboarding</span></a></div></div>' +
-        '<a class="nav-link" href="' + base + 'support.html">Support</a>' +
-        '</nav>' +
-        '<div class="header-actions">' +
-        '<div id="langSwitchMount"></div>' +
-        '<div class="currency-switch" aria-label="Currency selector"><button class="currency-btn" data-currency="USD">$ USD</button><button class="currency-btn" data-currency="EUR">€ EUR</button><button class="currency-btn" data-currency="GBP">£ GBP</button><button class="currency-btn" data-currency="AUD">A$ AUD</button><button class="currency-btn" data-currency="AED">AED</button></div>' +
-        '<a class="cart-btn" href="' + base + 'cart.html">Basket <span class="cart-count" data-cart-count>0</span></a>' +
-        '<a class="btn btn-primary btn-sm" href="' + base + 'bikes.html">Shop bikes</a>' +
-        '<button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>' +
-        '</div></div></header>';
+    if (mount && chrome) {
+      mount.innerHTML = chrome.headerHTML(base);
       markActiveNav();
     }
 
     const foot = document.getElementById('siteFooterMount');
-    if (foot) {
-      foot.innerHTML =
-        '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
-        '<div class="footer-brand"><a class="brand" href="' + base + 'index.html"><span class="brand-mark">z</span><span class="brand-name">ZEBIKE</span></a><p>Manufactured in China. Engineered for global roads. Built for the next chapter of clean mobility worldwide.</p><span class="badge badge-neutral">Compliance-ready · UK · EU · US · GCC · ANZ</span></div>' +
-        '<div class="footer-col"><h4>Shop</h4><a href="' + base + 'bikes.html">All e-bikes</a><a href="' + base + 'catalog.html">Catalogue</a><a href="' + base + 'catalog.html?category=motorcycle">Motorcycles</a><a href="' + base + 'catalog.html?category=scooter">Scooters</a><a href="' + base + 'catalog.html?category=tricycle">Tricycles</a><a href="' + base + 'catalog.html?category=bicycle">Bicycles</a><a href="' + base + 'cart.html">Your basket</a></div>' +
-        '<div class="footer-col"><h4>Company</h4><a href="' + base + 'trade.html">Trade & distribution</a><a href="' + base + 'network.html">Global network</a><a href="' + riderbankUrl() + '" target="_blank" rel="noopener">Rider finance · RiderBank</a><a href="' + base + 'support.html#technology">Technology</a><a href="' + base + 'support.html#service">Warranty & service</a></div>' +
-        '<div class="footer-col"><h4>Support</h4><a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(whatsappMessage()) + '" target="_blank" rel="noopener">WhatsApp · ' + WHATSAPP_DISPLAY + '</a><a href="' + base + 'support.html#delivery">Delivery & assembly</a><a href="' + base + 'support.html#eapc">Legal requirements</a><a href="' + base + 'support.html#faq">FAQ</a><a href="' + base + 'checkout.html">Checkout demo</a></div>' +
-        '</div><div class="footer-bottom"><span>© <span id="footerYear"></span> ZEBIKE Mobility. All rights reserved.</span><span>Indicative storefront concept · no live payments are processed.</span></div></div></footer>';
+    if (foot && chrome) {
+      foot.innerHTML = chrome.footerHTML(base, ctx);
       const year = document.getElementById('footerYear');
       if (year) year.textContent = new Date().getFullYear();
     }
 
     let panel = document.getElementById('mobilePanel');
-    if (!panel) {
+    if (!panel && chrome) {
       panel = document.createElement('div');
       panel.className = 'mobile-panel';
       panel.id = 'mobilePanel';
-      panel.innerHTML =
-        '<div class="mobile-panel-head"><span class="brand-name">ZEBIKE</span><button class="menu-toggle" id="menuClose" aria-label="Close menu">✕</button></div>' +
-        '<div class="mobile-lang-row" aria-label="Language selector">' +
-        (window.ZEBIKE_I18N ? window.ZEBIKE_I18N.languages.map(function (l) {
-          return '<button type="button" class="mobile-lang-btn" data-lang="' + l.code + '">' + l.native + '</button>';
-        }).join('') : '') +
-        '</div>' +
-        '<a href="' + base + 'index.html">Home</a><a href="' + base + 'bikes.html">All e-bikes</a>' +
-        '<a href="' + base + 'catalog.html">Catalogue</a><a href="' + base + 'catalog.html?category=motorcycle">Motorcycles</a><a href="' + base + 'catalog.html?category=scooter">Scooters</a><a href="' + base + 'catalog.html?category=tricycle">Tricycles</a><a href="' + base + 'catalog.html?category=bicycle">Bicycles</a>' +
-        '<a href="' + base + 'bikes.html?category=urban">Urban</a><a href="' + base + 'bikes.html?category=trekking">Trekking</a>' +
-        '<a href="' + base + 'bikes.html?category=cargo">Cargo</a><a href="' + base + 'trade.html">Trade & fleet</a>' +
-        '<a href="' + base + 'network.html">Global network</a><a href="' + base + 'network.html#directory">Partner directory</a><a href="' + base + 'network.html#service">Service desk</a>' +
-        '<a href="' + base + 'support.html">Support</a><a href="' + base + 'cart.html">Basket</a>' +
-        '<a class="btn btn-primary btn-block" href="' + base + 'bikes.html">Shop bikes</a>';
+      panel.innerHTML = chrome.mobileHTML(base, langs);
       document.body.appendChild(panel);
     }
 
