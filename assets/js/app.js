@@ -15,8 +15,8 @@
   let currency = localStorage.getItem(CURRENCY_KEY) || 'USD';
   if (!CURRENCIES[currency]) currency = 'USD';
 
-  const WHATSAPP_NUMBER = '85292202472';
-  const WHATSAPP_DISPLAY = '+852 9220 2472';
+  const WHATSAPP_NUMBER = '447936423002';
+  const WHATSAPP_DISPLAY = '+44 7936 423002';
 
   function whatsappUrl(message) {
     const text = message || ('Hi ZEBIKE, I am enquiring via ' + location.hostname + '.');
