@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Child-seat utility hook">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b7a47"/><stop offset="1" stop-color="#1d2a26"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2f403a"/><stop offset="1" stop-color="#1d2a26"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+    <stop offset="0" stop-color="#00e676" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#00e676" stop-opacity="0"/>
+  </radialGradient>
+  <marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="6" markerHeight="6">
+    <circle cx="3" cy="3" r="2.4" fill="#00e676"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#05090b"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+<!-- grid -->
+<g stroke="#2b3a35" stroke-width="0.6" opacity="0.5">
+<line x1="0" y1="0" x2="0" y2="600"/>
+<line x1="40" y1="0" x2="40" y2="600"/>
+<line x1="80" y1="0" x2="80" y2="600"/>
+<line x1="120" y1="0" x2="120" y2="600"/>
+<line x1="160" y1="0" x2="160" y2="600"/>
+<line x1="200" y1="0" x2="200" y2="600"/>
+<line x1="240" y1="0" x2="240" y2="600"/>
+<line x1="280" y1="0" x2="280" y2="600"/>
+<line x1="320" y1="0" x2="320" y2="600"/>
+<line x1="360" y1="0" x2="360" y2="600"/>
+<line x1="400" y1="0" x2="400" y2="600"/>
+<line x1="440" y1="0" x2="440" y2="600"/>
+<line x1="480" y1="0" x2="480" y2="600"/>
+<line x1="520" y1="0" x2="520" y2="600"/>
+<line x1="560" y1="0" x2="560" y2="600"/>
+<line x1="600" y1="0" x2="600" y2="600"/>
+<line x1="640" y1="0" x2="640" y2="600"/>
+<line x1="680" y1="0" x2="680" y2="600"/>
+<line x1="720" y1="0" x2="720" y2="600"/>
+<line x1="760" y1="0" x2="760" y2="600"/>
+<line x1="800" y1="0" x2="800" y2="600"/>
+<line x1="0" y1="0" x2="800" y2="0"/>
+<line x1="0" y1="40" x2="800" y2="40"/>
+<line x1="0" y1="80" x2="800" y2="80"/>
+<line x1="0" y1="120" x2="800" y2="120"/>
+<line x1="0" y1="160" x2="800" y2="160"/>
+<line x1="0" y1="200" x2="800" y2="200"/>
+<line x1="0" y1="240" x2="800" y2="240"/>
+<line x1="0" y1="280" x2="800" y2="280"/>
+<line x1="0" y1="320" x2="800" y2="320"/>
+<line x1="0" y1="360" x2="800" y2="360"/>
+<line x1="0" y1="400" x2="800" y2="400"/>
+<line x1="0" y1="440" x2="800" y2="440"/>
+<line x1="0" y1="480" x2="800" y2="480"/>
+<line x1="0" y1="520" x2="800" y2="520"/>
+<line x1="0" y1="560" x2="800" y2="560"/>
+<line x1="0" y1="600" x2="800" y2="600"/></g>
+<!-- CH-06 --><g>
+  <ellipse cx="400" cy="470" rx="210" ry="24" fill="#00e676" opacity="0.05"/>
+  <!-- mount plate -->
+  <rect x="320" y="190" width="160" height="40" rx="8" fill="url(#metal)" stroke="#00e676" stroke-width="1.6"/>
+  <!-- dual hooks -->
+  <g fill="none" stroke="#00e676" stroke-width="7" stroke-linecap="round">
+    <path d="M360 230 L360 300 Q360 335 320 335 Q286 335 286 305"/>
+    <path d="M440 230 L440 300 Q440 335 480 335 Q514 335 514 305"/>
+  </g>
+  <circle cx="286" cy="305" r="5" fill="#00e676"/>
+  <circle cx="514" cy="305" r="5" fill="#00e676"/>
+  <!-- reflective strip -->
+  <rect x="320" y="200" width="160" height="10" rx="3" fill="#00e676" opacity="0.4"/>
+  <!-- hanging bag -->
+  <path d="M300 335 L340 335 L350 410 L290 410 Z" fill="#0d1612" stroke="#2f403a" stroke-width="1.2"/>
+  <path d="M312 335 Q320 315 328 335" fill="none" stroke="#2f403a" stroke-width="1.4"/>
+  <!-- raincoat hint -->
+  <path d="M480 335 Q500 360 496 415 L464 415 Q460 360 480 335 Z" fill="#0d1612" stroke="#2f403a" stroke-width="1.2"/>
+</g>
+<line x1="440" y1="205" x2="580" y2="150" stroke="#00e676" stroke-width="1" marker-start="url(#dot)" opacity="0.85"/>
+<text x="588" y="154" fill="#c8d6d0" font-size="13" font-family="monospace" text-anchor="start">REFLECTIVE STRIP</text>
+<line x1="286" y1="305" x2="210" y2="420" stroke="#00e676" stroke-width="1" marker-start="url(#dot)" opacity="0.85"/>
+<text x="202" y="424" fill="#c8d6d0" font-size="13" font-family="monospace" text-anchor="end">CHILD-SAFE TIP</text>
+<line x1="400" y1="335" x2="400" y2="460" stroke="#00e676" stroke-width="1" marker-start="url(#dot)" opacity="0.85"/>
+<text x="392" y="464" fill="#c8d6d0" font-size="13" font-family="monospace" text-anchor="middle">8 kg / SCHOOL RUNS</text>
+<text x="40" y="565" fill="#6f857c" font-size="12" font-family="monospace" letter-spacing="2">ZEBIKE / RIDER ACCESSORY / CH-06</text>
+</svg>

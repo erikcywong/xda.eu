@@ -16,6 +16,13 @@
         { label: 'Carrier LT', note: 'Cargo longtail · 180 kg', href: 'products/carrier-lt.html' },
         { label: 'View all models', note: 'Compare the full global lineup', href: 'bikes.html' }
       ] },
+      { label: 'Accessories', href: 'accessories.html', dropdown: [
+        { label: 'All accessories', note: 'Carry solutions for riders & family', href: 'accessories.html' },
+        { label: 'Delivery Platform', note: 'Food-box cargo deck · 25 kg', href: 'products/delivery-platform.html' },
+        { label: 'HookRail', note: '6 swivel hooks · 15 kg', href: 'products/hook-rail.html' },
+        { label: 'Caddy Tray', note: 'Phone, keys & receipts', href: 'products/phone-tray.html' },
+        { label: 'Family & errands', note: 'Basket hooks & child-seat gear', href: 'accessories.html?category=family' }
+      ] },
       { label: 'Catalogue', href: 'catalog.html', dropdown: [
         { label: 'All 48 models', note: 'Complete 2026 factory catalogue', href: 'catalog.html' },
         { label: 'Motorcycles', note: '4 models', href: 'catalog.html?category=motorcycle' },
@@ -42,6 +49,7 @@
     footer: [
       { title: 'Shop', links: [
         { label: 'All e-bikes', href: 'bikes.html' },
+        { label: 'Rider accessories', href: 'accessories.html' },
         { label: 'Catalogue', href: 'catalog.html' },
         { label: 'Motorcycles', href: 'catalog.html?category=motorcycle' },
         { label: 'Scooters', href: 'catalog.html?category=scooter' },
@@ -67,6 +75,7 @@
     mobile: [
       { label: 'Home', href: 'index.html' },
       { label: 'All e-bikes', href: 'bikes.html' },
+      { label: 'Rider accessories', href: 'accessories.html' },
       { label: 'Catalogue', href: 'catalog.html' },
       { label: 'Motorcycles', href: 'catalog.html?category=motorcycle' },
       { label: 'Scooters', href: 'catalog.html?category=scooter' },
