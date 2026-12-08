@@ -22,6 +22,63 @@
       </div>
     </section>
 
+    <section class="section" id="finder">
+      <div class="container">
+        <div class="finder-shell">
+          <div class="finder-intro">
+            <span class="eyebrow">10-second fit guide</span>
+            <h2 style="margin-top:14px">Find your carry setup.</h2>
+            <p style="margin-top:12px">Tell us what you ride and what you need to carry. We will recommend a compatible accessory set, then confirm the final fit with you on WhatsApp.</p>
+            <div class="finder-steps">
+              <div><span>01</span><strong>Choose your bike</strong></div>
+              <div><span>02</span><strong>Tell us your load</strong></div>
+              <div><span>03</span><strong>Add the right kit</strong></div>
+            </div>
+          </div>
+          <form class="finder-card" id="accessoryFinderForm">
+            <div class="form-grid">
+              <label class="field"><span>Your bike</span>
+                <select class="select" name="bikeModel" required>
+                  <option value="metro-one">Metro One</option>
+                  <option value="strada-pro">Strada Pro</option>
+                  <option value="horizon-x">Horizon X</option>
+                  <option value="carrier-lt">Carrier LT</option>
+                  <option value="other">Another bike / universal rack</option>
+                </select>
+              </label>
+              <label class="field"><span>Rear rack tube</span>
+                <select class="select" name="rackTube" required>
+                  <option value="25-30">25–30 mm</option>
+                  <option value="31-40">31–40 mm</option>
+                  <option value="not-sure">Not sure</option>
+                </select>
+              </label>
+              <label class="field full"><span>What do you need to carry?</span>
+                <select class="select" name="useCase" required>
+                  <option value="food-box">Insulated food box</option>
+                  <option value="shopping">Shopping basket / bags</option>
+                  <option value="helmet">Helmet + delivery bag</option>
+                  <option value="phone">Phone, keys &amp; receipts</option>
+                  <option value="child-seat">Child-seat school bag</option>
+                </select>
+              </label>
+              <label class="field full"><span>Food-box size</span>
+                <select class="select" name="boxSize" required>
+                  <option value="small">Small · 30 × 25 × 25 cm</option>
+                  <option value="medium" selected>Medium · 40 × 35 × 30 cm</option>
+                  <option value="large">Large · 50 × 40 × 35 cm</option>
+                  <option value="not-sure">Not sure</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" style="margin-top:18px" type="submit">Show my recommendation</button>
+            <p class="form-note">Indicative fit only. Final compatibility is confirmed before dispatch.</p>
+          </form>
+        </div>
+        <div id="accessoryFinderResult" class="finder-result" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section class="section" id="shop">
       <div class="container">
         <div class="filters">
@@ -67,10 +124,13 @@
     </section>
   </main>
   <div id="siteFooterMount"></div>
+  <script src="assets/js/analytics.js"></script>
+  <script src="assets/js/recall.js"></script>
   <script src="assets/js/chrome.js"></script>
   <script src="assets/js/products.js"></script>
   <script src="assets/js/accessories.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/accessory-finder.js"></script>
 </body>
 </html>

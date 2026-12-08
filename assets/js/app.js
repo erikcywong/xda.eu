@@ -21,8 +21,14 @@
   const WHATSAPP_NUMBER = '447936423002';
   const WHATSAPP_DISPLAY = '+44 7936 423002';
 
+  function referralCode() {
+    return window.ZEBIKE_ANALYTICS ? window.ZEBIKE_ANALYTICS.getRef() : '';
+  }
+
   function whatsappUrl(message) {
-    const text = message || ('Hi ZEBIKE, I am enquiring via ' + location.hostname + '.');
+    let text = message || ('Hi ZEBIKE, I am enquiring via ' + location.hostname + '.');
+    const ref = referralCode();
+    if (ref && text.indexOf('Referral: ' + ref) === -1) text += '\n\nReferral: ' + ref;
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
   }
 
@@ -34,7 +40,8 @@
 
   const RIDERBANK_APPLY = 'https://www.riderbank.space/apply.html';
   function riderbankUrl(model) {
-    return RIDERBANK_APPLY + '?ref=zebike' + (model ? '&model=' + encodeURIComponent(model) : '');
+    const ref = referralCode();
+    return RIDERBANK_APPLY + '?ref=zebike' + (model ? '&model=' + encodeURIComponent(model) : '') + (ref ? '&zebike_ref=' + encodeURIComponent(ref) : '');
   }
 
   const getBase = () => (window.location.pathname.indexOf('/products/') > -1 ? '../' : '');
@@ -101,6 +108,17 @@
     if (cart[key]) cart[key].qty += amount;
     else cart[key] = { id: id, qty: amount, size: size || 'Standard', colour: colour || 'Graphite' };
     saveCart(cart);
+    if (window.ZEBIKE_ANALYTICS) {
+      window.ZEBIKE_ANALYTICS.track('add_to_cart', {
+        item_id: product.id,
+        item_name: product.name,
+        price: product.priceUSD,
+        currency: 'USD',
+        quantity: amount,
+        value: Math.round(convert(product.priceUSD) * amount),
+        cart_currency: currency
+      });
+    }
     refresh();
     toast(product.short + ' added to your basket');
   }
@@ -124,7 +142,11 @@
     const path = window.location.pathname;
     let file = path.split('/').pop() || 'index.html';
     const hash = window.location.hash;
-    if (path.indexOf('/products/') > -1 || file === 'cart.html' || file === 'checkout.html') file = 'bikes.html';
+    if (path.indexOf('/products/') > -1) {
+      const detailProduct = productById(file.replace(/\.html$/, ''));
+      file = detailProduct && IS_ACCESSORY(detailProduct) ? 'accessories.html' : 'bikes.html';
+    }
+    if (file === 'cart.html' || file === 'checkout.html') file = 'bikes.html';
     if (file === 'catalog-model.html') file = 'catalog.html';
     document.querySelectorAll('.main-nav .nav-link').forEach(function (link) {
       const href = link.getAttribute('href') || '';
@@ -216,7 +238,13 @@
       const category = grid.getAttribute('data-category');
       let list = PRODUCTS.slice();
       if (category && category !== 'all') list = list.filter(function (p) { return p.category === category; });
-      grid.innerHTML = list.slice(0, limit).map(productCard).join('');
+      const visible = list.slice(0, limit);
+      grid.innerHTML = visible.map(productCard).join('');
+      const impression = visible.map(function (p) { return p.id; }).join(',');
+      if (window.ZEBIKE_ANALYTICS && visible.length && grid.__lastImpression !== impression) {
+        grid.__lastImpression = impression;
+        window.ZEBIKE_ANALYTICS.track('view_item_list', { item_ids: impression });
+      }
     });
   }
 
@@ -251,6 +279,11 @@
       grid.innerHTML = list.length ? list.map(productCard).join('') :
         '<div class="empty-state" style="grid-column:1/-1"><h3>' + emptyMsg + '</h3><p>Try another category or search term.</p></div>';
       buttons.forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-category') === active); });
+      const impression = list.map(function (p) { return p.id; }).join(',');
+      if (window.ZEBIKE_ANALYTICS && list.length && grid.__lastImpression !== active + ':' + impression) {
+        grid.__lastImpression = active + ':' + impression;
+        window.ZEBIKE_ANALYTICS.track('view_item_list', { item_ids: impression, filter: active });
+      }
     }
 
     buttons.forEach(function (btn) {
@@ -324,6 +357,7 @@
       '<div class="form-card"><table class="spec-table">' + specs + '</table></div></div></div>' +
       '<div class="section section-alt" id="techSection"><div class="split"><div><span class="eyebrow">Why ZEBIKE</span><h2 style="margin-top:14px">' + whyHeading + '</h2><p class="lead" style="margin-top:14px">' + whyLead + '</p><div class="feature-list">' + featureHtml + '</div></div>' +
       '<div class="visual-panel"><img src="' + getBase() + product.image + '" alt="' + product.name + ' technical view"><div class="visual-panel-grid">' + statA + statB + '</div></div></div></div>';
+    if (window.ZEBIKE_ANALYTICS) window.ZEBIKE_ANALYTICS.viewItem(product, { product_type: acc ? 'accessory' : 'bike' });
   }
 
   /* ---------- cart, checkout ---------- */
@@ -402,6 +436,16 @@
   function initCheckout() {
     const form = document.getElementById('checkoutForm');
     if (!form) return;
+    if (cartCount()) {
+      if (window.ZEBIKE_ANALYTICS) {
+        window.ZEBIKE_ANALYTICS.track('begin_checkout', {
+          item_count: cartCount(),
+          value: cartSubtotal(),
+          currency: currency
+        });
+      }
+      if (window.ZEBIKE_RECALL) window.ZEBIKE_RECALL.markCheckoutStarted();
+    }
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!cartCount()) { toast('Your basket is empty'); return; }
@@ -417,13 +461,24 @@
           lastName: form.elements.lastName && form.elements.lastName.value,
           email: form.elements.email && form.elements.email.value
         },
-        payment: form.elements.payment && form.querySelector('[name="payment"]:checked') ? form.querySelector('[name="payment"]:checked').value : 'full'
+        payment: form.elements.payment && form.querySelector('[name="payment"]:checked') ? form.querySelector('[name="payment"]:checked').value : 'full',
+        ref: referralCode() || undefined,
+        source: 'zebike.space'
       };
       paymentProvider.createOrder(payload).then(function (order) {
         const modal = document.getElementById('confirmModal');
         const code = document.getElementById('confirmRef');
         if (code) code.textContent = order.reference;
         if (modal) modal.classList.remove('hidden');
+        if (window.ZEBIKE_RECALL) window.ZEBIKE_RECALL.completeCheckout(order.reference);
+        if (window.ZEBIKE_ANALYTICS) {
+          window.ZEBIKE_ANALYTICS.track('demo_order_complete', {
+            reference: order.reference,
+            value: payload.total,
+            currency: payload.currency,
+            item_count: payload.lines.reduce(function (sum, line) { return sum + line.qty; }, 0)
+          });
+        }
         saveCart({});
         refresh();
         const root = document.getElementById('checkoutSummary');
@@ -577,6 +632,16 @@
     renderCheckoutSummary();
   }
 
+  /* Small public surface used by the accessory finder and recall banner. */
+  window.ZEBIKE_STOREFRONT = {
+    products: PRODUCTS,
+    productById: productById,
+    addToCart: addToCart,
+    money: money,
+    priceOf: priceOf,
+    whatsappUrl: whatsappUrl
+  };
+
   function init() {
     renderChrome();
     if (window.ZEBIKE_I18N) {
@@ -589,6 +654,7 @@
     initTradeCalculator();
     initFormsAndFAQ();
     refresh();
+    if (window.ZEBIKE_RECALL) window.ZEBIKE_RECALL.init();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
